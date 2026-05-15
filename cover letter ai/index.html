@@ -1,0 +1,242 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a1714;
+  --paper:#faf8f4;
+  --gold:#c9a84c;
+  --gold-light:#f0e4c0;
+  --muted:#7a7267;
+  --border:#e2ddd5;
+  --success:#2d6a4f;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink)}
+.wrap{max-width:660px;margin:0 auto;padding:2rem 1.25rem}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:2rem}
+.brand-icon{width:32px;height:32px;background:var(--ink);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.brand-icon svg{width:18px;height:18px;fill:var(--gold)}
+.brand-name{font-family:'DM Serif Display',serif;font-size:1.2rem;letter-spacing:-0.02em}
+.brand-badge{margin-left:auto;background:var(--gold);color:#fff;font-size:10px;font-weight:500;padding:3px 10px;border-radius:20px;letter-spacing:0.08em;text-transform:uppercase}
+.hero{margin-bottom:2rem}
+.hero h1{font-family:'DM Serif Display',serif;font-size:2.2rem;line-height:1.15;letter-spacing:-0.03em;margin-bottom:0.5rem}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{font-size:0.95rem;color:var(--muted);line-height:1.6}
+.stat-row{display:flex;gap:1.5rem;margin:1.25rem 0;padding:1rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{text-align:center}
+.stat-num{font-family:'DM Serif Display',serif;font-size:1.4rem;color:var(--gold)}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1rem}
+.field-label{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:6px;display:block}
+input,textarea,select{width:100%;font-family:'DM Sans',sans-serif;font-size:0.9rem;border:1px solid var(--border);border-radius:8px;padding:0.6rem 0.875rem;background:var(--paper);color:var(--ink);transition:border 0.2s;outline:none}
+input:focus,textarea:focus{border-color:var(--gold);background:#fff}
+textarea{resize:vertical;min-height:90px;line-height:1.6}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.field{margin-bottom:1rem}
+.field:last-child{margin-bottom:0}
+.tone-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pill{padding:5px 14px;border-radius:20px;font-size:12px;border:1px solid var(--border);cursor:pointer;transition:all 0.18s;background:var(--paper);color:var(--muted)}
+.pill.active,.pill:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn-generate{width:100%;padding:0.875rem;background:var(--ink);color:var(--paper);font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:500;border:none;border-radius:10px;cursor:pointer;transition:all 0.2s;letter-spacing:0.01em;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-generate:hover{background:#2d2a26;transform:translateY(-1px)}
+.btn-generate:disabled{background:#bbb;cursor:not-allowed;transform:none}
+.spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,0.3);border-top-color:#fff;border-radius:50%;animation:spin 0.7s linear infinite;display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.result-card{display:none;background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.result-header{background:var(--gold-light);border-bottom:1px solid #e8d8a0;padding:0.875rem 1.25rem;display:flex;align-items:center;justify-content:space-between}
+.result-tag{font-size:12px;font-weight:500;color:#8a6d20;text-transform:uppercase;letter-spacing:0.07em}
+.copy-btn{background:var(--ink);color:#fff;border:none;border-radius:6px;padding:5px 14px;font-size:12px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.18s}
+.copy-btn:hover{background:#2d2a26}
+.result-body{padding:1.5rem;font-size:0.9rem;line-height:1.8;color:var(--ink);white-space:pre-wrap;font-family:'DM Sans',sans-serif;max-height:440px;overflow-y:auto}
+.upsell{background:var(--ink);color:var(--paper);border-radius:12px;padding:1.5rem;margin-top:1.25rem;display:none}
+.upsell h3{font-family:'DM Serif Display',serif;font-size:1.3rem;margin-bottom:0.4rem}
+.upsell p{font-size:0.85rem;opacity:0.75;margin-bottom:1.1rem;line-height:1.5}
+.upsell-features{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:1.2rem}
+.upsell-feat{font-size:12px;opacity:0.85;display:flex;align-items:center;gap:6px}
+.upsell-feat::before{content:"✓";color:var(--gold);font-weight:700}
+.btn-buy{display:block;text-align:center;background:var(--gold);color:#fff;padding:0.75rem;border-radius:8px;font-size:0.9rem;font-weight:500;text-decoration:none;transition:all 0.2s;cursor:pointer;border:none;width:100%;font-family:'DM Sans',sans-serif}
+.btn-buy:hover{background:#b8973f;transform:translateY(-1px)}
+.tries-left{font-size:11px;text-align:center;color:var(--muted);margin-top:0.75rem}
+.error{background:#fff0f0;border:1px solid #ffcccc;border-radius:8px;padding:0.75rem 1rem;color:#c0392b;font-size:0.875rem;margin-top:0.75rem;display:none}
+</style>
+
+<div class="wrap">
+  <div class="brand">
+    <div class="brand-icon">
+      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+    </div>
+    <span class="brand-name">LetterCraft AI</span>
+    <span class="brand-badge">Beta · Free Trial</span>
+  </div>
+
+  <div class="hero">
+    <h1>Land your dream job with an <em>AI-written</em> cover letter</h1>
+    <p>Personalized, professional cover letters in under 30 seconds. Built for the modern job market.</p>
+    <div class="stat-row">
+      <div class="stat"><div class="stat-num">30s</div><div class="stat-label">Generation time</div></div>
+      <div class="stat"><div class="stat-num">3×</div><div class="stat-label">More interviews</div></div>
+      <div class="stat"><div class="stat-num">10k+</div><div class="stat-label">Letters written</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Your name</label>
+        <input type="text" id="name" placeholder="e.g. Alex Johnson" />
+      </div>
+      <div class="field">
+        <label class="field-label">Role you're applying for</label>
+        <input type="text" id="role" placeholder="e.g. Marketing Manager" />
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label class="field-label">Company name</label>
+        <input type="text" id="company" placeholder="e.g. Google" />
+      </div>
+      <div class="field">
+        <label class="field-label">Years of experience</label>
+        <input type="text" id="experience" placeholder="e.g. 5 years" />
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label">Your top skills / achievements</label>
+      <textarea id="skills" placeholder="e.g. Led 3 product launches, grew revenue 40%, expert in Python and data analysis..."></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">Job description highlights (paste key requirements)</label>
+      <textarea id="jd" placeholder="e.g. Looking for a strategic thinker with 5+ years experience, strong communication skills..."></textarea>
+    </div>
+    <div class="field">
+      <label class="field-label">Tone</label>
+      <div class="tone-pills">
+        <span class="pill active" data-tone="Professional">Professional</span>
+        <span class="pill" data-tone="Confident">Confident</span>
+        <span class="pill" data-tone="Enthusiastic">Enthusiastic</span>
+        <span class="pill" data-tone="Concise">Concise</span>
+        <span class="pill" data-tone="Creative">Creative</span>
+      </div>
+    </div>
+  </div>
+
+  <button class="btn-generate" id="genBtn" onclick="generate()">
+    <div class="spinner" id="spin"></div>
+    <span id="btnText">Generate My Cover Letter — Free</span>
+  </button>
+  <p class="tries-left" id="triesLabel">✦ 1 free generation remaining</p>
+  <div class="error" id="errBox"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="result-header">
+      <span class="result-tag">✦ Your AI Cover Letter</span>
+      <button class="copy-btn" onclick="copyLetter()">Copy</button>
+    </div>
+    <div class="result-body" id="resultBody"></div>
+  </div>
+
+  <div class="upsell" id="upsell">
+    <h3>Unlock unlimited letters</h3>
+    <p>Get tailored cover letters for every application, résumé tips, and LinkedIn optimization.</p>
+    <div class="upsell-features">
+      <div class="upsell-feat">Unlimited generations</div>
+      <div class="upsell-feat">Resume review</div>
+      <div class="upsell-feat">LinkedIn headline</div>
+      <div class="upsell-feat">Email follow-ups</div>
+      <div class="upsell-feat">ATS optimization</div>
+      <div class="upsell-feat">Priority support</div>
+    </div>
+    <button class="btn-buy" onclick="openLink('https://adikrsingh.gumroad.com/l/sqfcgs')">Get Unlimited Access — $7 one-time</button>
+  </div>
+</div>
+
+<script>
+let tone = 'Professional';
+let used = 0;
+
+document.querySelectorAll('.pill').forEach(p => {
+  p.addEventListener('click', () => {
+    document.querySelectorAll('.pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+    tone = p.dataset.tone;
+  });
+});
+
+async function generate() {
+  const name = document.getElementById('name').value.trim();
+  const role = document.getElementById('role').value.trim();
+  const company = document.getElementById('company').value.trim();
+  const exp = document.getElementById('experience').value.trim();
+  const skills = document.getElementById('skills').value.trim();
+  const jd = document.getElementById('jd').value.trim();
+
+  if (!name || !role || !company) {
+    showErr('Please fill in your name, the role, and company name.');
+    return;
+  }
+
+  setLoading(true);
+  hideErr();
+
+  const prompt = `Write a compelling, ${tone.toLowerCase()} cover letter for ${name} applying for the ${role} position at ${company}.
+
+Experience: ${exp || 'not specified'}
+Skills & achievements: ${skills || 'general professional experience'}
+Job requirements: ${jd || 'standard requirements for this role'}
+
+Write a complete, ready-to-send cover letter (3-4 paragraphs). Start directly with "Dear Hiring Manager," — no subject line. Make it specific, genuine, and avoid clichés. End with a strong call to action.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{role: 'user', content: prompt}]
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    const letter = data.content.map(b => b.text || '').join('');
+    showResult(letter);
+    used++;
+  } catch(e) {
+    showErr('Something went wrong. Please try again in a moment.');
+  } finally {
+    setLoading(false);
+  }
+}
+
+function showResult(text) {
+  document.getElementById('resultBody').textContent = text;
+  document.getElementById('resultCard').style.display = 'block';
+  document.getElementById('upsell').style.display = 'block';
+  document.getElementById('triesLabel').textContent = used >= 1 ? '✦ Free trial used · Unlock unlimited above' : '✦ 1 free generation remaining';
+  document.getElementById('genBtn').disabled = used >= 1;
+  document.getElementById('btnText').textContent = used >= 1 ? 'Get Unlimited Access ↑' : 'Generate My Cover Letter — Free';
+  document.getElementById('resultCard').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function copyLetter() {
+  const text = document.getElementById('resultBody').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.querySelector('.copy-btn');
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = 'Copy', 2000);
+  });
+}
+
+function setLoading(on) {
+  document.getElementById('spin').style.display = on ? 'block' : 'none';
+  document.getElementById('btnText').textContent = on ? 'Writing your letter...' : (used >= 1 ? 'Get Unlimited Access ↑' : 'Generate My Cover Letter — Free');
+  document.getElementById('genBtn').disabled = on;
+}
+
+function showErr(msg) {
+  const e = document.getElementById('errBox');
+  e.textContent = msg;
+  e.style.display = 'block';
+}
+
+function hideErr() { document.getElementById('errBox').style.display = 'none'; }
+</script>
